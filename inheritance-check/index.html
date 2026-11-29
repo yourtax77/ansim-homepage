@@ -538,7 +538,9 @@
         '</div></section>';
     }
 
-    if (r.warnings.length) h += '<div class="warnbox">' + r.warnings.map(esc).join('<br>') + '</div>';
+    // 간단 진단은 합계로 만든 가상 거래라 '통장 기간이 2년을 다 덮지 않음' 경고는 의미가 없어 뺍니다 (엑셀 모드는 그대로)
+    var warns = ctx.mode === 'simple' ? r.warnings.filter(function (w) { return w.indexOf('2년을 다 덮지') < 0; }) : r.warnings;
+    if (warns.length) h += '<div class="warnbox">' + warns.map(esc).join('<br>') + '</div>';
     h += '<section class="card"><h2>계산 방법</h2><ul class="notes">' + r.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') +
       (ctx.mode === 'simple' ? '<li>간단 진단에서는 \'쓴 곳을 밝힐 수 있는 금액\'을 1년 안·1~2년 사이 인출액 비율대로 나눠 반영했어요.</li>' : '') + '</ul></section>';
 
