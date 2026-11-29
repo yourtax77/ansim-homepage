@@ -27,7 +27,7 @@ const PAGES = [
 <tr><th>과세되는 재산</th><td>국내·해외 모든 재산</td><td>한국에 있는 재산만</td></tr>
 <tr><th>상속공제</th><td>일괄공제 5억, 배우자공제, 금융재산공제 등</td><td>기초공제 2억원만</td></tr>
 <tr><th>장례비 공제</th><td>가능</td><td>불가</td></tr>
-<tr><th>신고기한</th><td>사망한 달 말일부터 6개월<br>(상속인 전원 해외 거주 시 9개월)</td><td>사망한 달 말일부터 9개월</td></tr></table></div>
+<tr><th>신고기한</th><td>사망한 달 말일부터 6개월<br>(국외 주소면 9개월)</td><td>사망한 달 말일부터 9개월</td></tr></table></div>
 <p class="point">비거주자였던 분의 한국 재산은 공제가 크게 줄어, 재산 규모가 크지 않아도 상속세가 나올 수 있습니다.</p>` },
       { h: '두 나라에 세금을 내야 할 때', html: `<p>한국은 일본·중국·미국과 상속세에 관한 조세조약이 없습니다. 그래서 같은 재산에 두 나라가 모두 과세할 수 있고, 각 나라의 <b>외국납부세액공제</b>로 겹치는 부분을 조정합니다.</p>
 <ul><li><b>일본</b>: 상속세(相続税)가 있고, 받는 사람(상속인) 기준으로도 과세합니다. 신고기한은 상속을 안 다음 날부터 10개월입니다.</li>
@@ -42,7 +42,7 @@ const PAGES = [
       ['해외에 살고 있으면 한국 상속세를 안 내도 되나요?', '아닙니다. 돌아가신 분이 해외에 사셨더라도 한국에 있는 부동산·예금 등에는 한국 상속세가 붙습니다. 이때는 기초공제 2억원만 적용되어 생각보다 세금이 클 수 있습니다.'],
       ['외국 국적이면 한국 거주자가 아닌가요?', '국적과 거주자 판정은 별개입니다. 외국 국적이라도 한국에 주소가 있거나 183일 이상 머문 곳이 있으면 거주자로 보아 국내외 모든 재산에 한국 상속세가 붙을 수 있습니다.'],
       ['한국과 해외 양쪽에 상속세를 내야 하나요?', '그럴 수 있습니다. 상속세 조세조약이 없어 두 나라가 모두 과세할 수 있고, 외국에서 낸 세금은 외국납부세액공제로 일정 한도 안에서 빼 줍니다. 어느 나라에 먼저 신고할지, 어떤 금액으로 평가할지에 따라 총 세금이 달라집니다.'],
-      ['신고기한은 언제까지인가요?', '돌아가신 분이 비거주자였거나 상속인 전원이 해외에 살면 사망한 달의 말일부터 9개월입니다. 그 밖에는 6개월입니다. 일본 상속세 신고기한은 10개월로 서로 다릅니다.'],
+      ['신고기한은 언제까지인가요?', '돌아가신 분이나 상속인이 외국에 주소를 둔 경우 사망한 달의 말일부터 9개월입니다(상속세 및 증여세법 제67조 제4항). 그 밖에는 6개월입니다. 일본 상속세 신고기한은 10개월로 서로 다릅니다.'],
     ],
   },
   {
@@ -102,7 +102,7 @@ const PAGES = [
     keywords: ['재미교포 상속', '재미교포 상속세', '미국 거주 상속세', '미국 유산세', '재미동포 상속', 'Korea inheritance tax'],
     tags: ['재미교포 상속', '미국 유산세', 'Form 3520'],
     sections: [
-      { h: '한국 부모님, 미국 사는 자녀', html: `<p>돌아가신 부모님이 한국 거주자였다면 <b>국내외 모든 재산</b>에 한국 상속세가 붙고, 일괄공제·배우자공제 등 일반 공제를 받습니다. 상속인 모두 미국에 살면 신고기한은 <b>9개월</b>로 늘어나며, 한국에 <b>납세관리인</b>을 정해 두면 절차가 수월합니다.</p>
+      { h: '한국 부모님, 미국 사는 자녀', html: `<p>돌아가신 부모님이 한국 거주자였다면 <b>국내외 모든 재산</b>에 한국 상속세가 붙고, 일괄공제·배우자공제 등 일반 공제를 받습니다. 상속인이 외국(미국)에 주소를 두면 신고기한은 <b>9개월</b>로 늘어나며(상속세 및 증여세법 제67조 제4항), 한국에 <b>납세관리인</b>을 정해 두면 절차가 수월합니다.</p>
 <p class="point">미국은 받는 사람에게 상속세를 걷지 않지만, 미국 납세자가 해외에서 <b>10만 달러를 넘는 상속</b>을 받으면 Form 3520으로 신고해야 합니다. 신고를 놓치면 큰 과태료가 붙을 수 있습니다.</p>` },
       { h: '미국 부모님, 한국에 남긴 재산', html: `<ul><li>한국: 돌아가신 분이 비거주자이므로 <b>한국 재산에만</b> 상속세, 기초공제 2억원만 적용, 신고기한 9개월</li>
 <li>미국: 미국 시민·거주자였다면 연방 유산세(Estate Tax)가 전 세계 재산에 적용됩니다. 기본공제가 커서 실제 세금이 없는 경우도 많지만, 한국 재산도 포함해 판단합니다.</li>
@@ -151,7 +151,7 @@ const PAGES = [
       { h: '해외부동산도 한국 상속세 대상', html: `<p>돌아가신 분이 한국 거주자였다면 해외에 있는 부동산도 한국 상속세에 포함됩니다. 평가는 <b>시가가 원칙</b>이고, 시가를 알기 어려우면 그 나라에서 상속세 등을 매기려고 평가한 금액, 그것도 없으면 <b>감정가액</b>을 씁니다.</p>` },
       { h: '일본 부동산은 일본에서도 상속세', html: `<ul><li>일본은 상속인이 일본에 살지 않아도 <b>일본에 있는 부동산</b>에는 일본 상속세를 매깁니다.</li>
 <li>그래서 한국과 일본 양쪽에 세금이 생길 수 있고, 한국에서는 일본에 낸 세금을 <b>외국납부세액공제</b>로 일정 한도 안에서 빼 줍니다.</li>
-<li>일본 상속세 신고기한은 상속을 안 다음 날부터 <b>10개월</b>, 한국은 6개월(상속인 전원 해외 거주 시 9개월)입니다.</li></ul>` },
+<li>일본 상속세 신고기한은 상속을 안 다음 날부터 <b>10개월</b>, 한국은 6개월(국외 주소면 9개월)입니다.</li></ul>` },
       { h: '일본 상속등기는 이제 의무', html: `<p>일본은 2024년 4월부터 <b>상속등기가 의무</b>가 되어, 상속을 안 날부터 3년 안에 등기해야 합니다. 등기를 미루면 과태료 대상이 될 수 있습니다. 한국 가족관계 서류의 번역·인증과 일본 사법서사 연계가 필요합니다.</p>` },
       { h: '상속 후에도 챙길 것', html: `<ul><li>임대 중인 해외부동산은 상속 후 임대소득을 한국과 현지에서 신고해야 할 수 있습니다.</li>
 <li>나중에 팔 때 양쪽 나라의 양도소득세를 함께 검토합니다. 한국 양도세의 취득가액은 상속 당시 평가액입니다.</li></ul>` },
@@ -165,6 +165,7 @@ const PAGES = [
   },
 ];
 
+function summary(a) { return String(a).replace(/^(아니요|아닙니다|네|예)\.\s*/, '').replace(/(였다면|이라면|라면) 네\.\s*/, '$1 '); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function strip(s) { return String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
 
@@ -183,7 +184,7 @@ function render(p) {
     '@graph': [
       { '@type': 'Article', headline: strip(p.h1), description: desc, inLanguage: 'ko', dateModified: UPDATED, mainEntityOfPage: url,
         keywords: p.keywords.join(', '),
-        author: { '@type': 'Person', name: AUTHOR.name, jobTitle: '대표세무사', worksFor: { '@type': 'AccountingService', name: AUTHOR.org } },
+        author: { '@type': 'Person', '@id': SITE + '/#cho', name: AUTHOR.name, jobTitle: '대표세무사', worksFor: { '@type': 'AccountingService', name: AUTHOR.org } },
         publisher: { '@type': 'Organization', name: AUTHOR.brand } },
       { '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [
@@ -213,7 +214,13 @@ function render(p) {
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:locale" content="ko_KR">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="canonical" href="${url}">
+<meta property="og:url" content="${url}">
+${p.slug === 'zainichi' ? `<link rel="alternate" hreflang="ko" href="${url}">
+<link rel="alternate" hreflang="ja" href="${SITE}/ja/">
+` : p.slug === 'zaichu' ? `<link rel="alternate" hreflang="ko" href="${url}">
+<link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh/">
+` : ''}<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${up}assets/guide.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -232,7 +239,7 @@ function render(p) {
 </div></section>
 
 <main><div class="wrap">
-  <section class="card summary"><h2>한눈에 보기</h2><p>${esc(p.faq[0][1])}</p>
+  <section class="card summary"><h2>한눈에 보기</h2><p>${esc(summary(p.faq[0][1]))}</p>
     <p class="updated">작성 ${AUTHOR.name} · ${AUTHOR.org} · ${UPDATED.replace(/-/g, '. ')}. 기준</p></section>
 ${p.sections.map(s => `  <section class="card"><h2>${esc(s.h)}</h2>${s.html}</section>`).join('\n')}
 
