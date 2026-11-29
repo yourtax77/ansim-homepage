@@ -74,6 +74,10 @@
   .route { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
   .route span { font-size: 13.5px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
   .route b { color: var(--brand); margin-right: 4px; }
+  .check-link { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--accent-soft); border: 1px solid #ecdcbf; border-radius: 14px; padding: 14px 16px; text-decoration: none; font-size: 14px; color: #5b4520; }
+  .check-link b { display: block; color: var(--ink); font-size: 15px; }
+  .check-link em { font-style: normal; flex: none; background: linear-gradient(135deg, #e23a3f, #c81f3a); box-shadow: 0 5px 14px rgba(200,31,58,.28); color: #fff; font-weight: 700; border-radius: 10px; padding: 10px 14px; white-space: nowrap; }
+  @media (max-width: 560px) { .check-link { flex-direction: column; align-items: stretch; } .check-link em { text-align: center; } }
 
   /* 진행 표시 */
   .progress { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 12px 0 10px; }
@@ -228,6 +232,7 @@
       <li>상속세 신고 여부와 신고 세액은 반드시 전문가와 상담한 후 결정하시기 바랍니다.</li>
     </ul>
     <div class="route"><span><b>①</b>가족</span><span><b>②</b>재산</span><span><b>③</b>미리 준 재산·기타</span><span><b>→</b>결과와 준비물</span></div>
+    <a class="check-link" href="../inheritance-check/"><span><b>돌아가시기 전에 통장에서 큰돈을 찾으셨나요?</b>1년 2억·2년 5억 추정상속재산 기준에 해당하는지 따로 확인해 보세요.</span><em>사망 전 인출 진단하기 →</em></a>
   </section>
 </div>
 
@@ -595,7 +600,7 @@
 
     // 상담 때 말씀해 주실 것
     h += '<div class="box"><h3><span class="n">' + (n++) + '</span>상담 때 꼭 말씀해 주세요</h3><ul class="talk">' +
-      '<li>돌아가시기 1~2년 사이에 큰돈을 찾거나, 집·땅을 팔거나, 대출을 받으신 일</li>' +
+      '<li>돌아가시기 1~2년 사이에 큰돈을 찾거나, 집·땅을 팔거나, 대출을 받으신 일 <a href="../inheritance-check/" style="color:var(--brand);font-weight:700">→ 사망 전 인출 진단하기</a></li>' +
       '<li>가족에게 생활비가 아닌 목돈을 보내신 일</li>' +
       '<li>다른 사람 이름으로 해 둔 예금이나 부동산</li>' +
       '<li>운영하시던 가게나 회사, 비상장 주식</li>' +
