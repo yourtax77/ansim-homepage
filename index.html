@@ -762,6 +762,7 @@
     fetch(O.consultEndpoint, { method: 'POST', mode: 'no-cors', body: data })
       .then(function () {
         form.reset();
+        if (window.ansimTrack) window.ansimTrack('consult_submit', { method: 'form', topic: data.get('type') || '' });
         msg.textContent = '상담 신청이 접수되었습니다. 확인 후 세무사가 직접 연락드리겠습니다.';
       })
       .catch(function () {
@@ -813,6 +814,7 @@
   modal.addEventListener('close', function () { frame.src = 'about:blank'; });
 })();
 </script>
-<script src="/assets/chat.js?v=6" defer></script>
+<script src="/assets/analytics.js?v=1" defer></script>
+<script src="/assets/chat.js?v=7" defer></script>
 </body>
 </html>

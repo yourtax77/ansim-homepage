@@ -185,6 +185,7 @@
       .then(function () {
         if (r !== run) return;
         box.remove();
+        if (window.ansimTrack) window.ansimTrack('consult_submit', { method: 'chat', topic: data.type || '' });
         bot('<em>접수되었습니다.</em> 감사합니다.\n확인 후 평일 9~18시 안에 세무사가 직접 연락드리겠습니다.');
         lock('상담이 접수되었습니다');
       })
@@ -198,6 +199,7 @@
 
   function open() {
     win.classList.add('open'); btn.style.display = 'none';
+    if (window.ansimTrack) window.ansimTrack('chat_open');
     // 열 때마다 처음부터 새로 시작
     run++;
     body.innerHTML = '';

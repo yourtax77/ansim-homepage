@@ -546,6 +546,7 @@
       (ctx.mode === 'simple' ? '<li>간단 진단에서는 \'쓴 곳을 밝힐 수 있는 금액\'을 1년 안·1~2년 사이 인출액 비율대로 나눠 반영했어요.</li>' : '') + '</ul></section>';
 
     box.innerHTML = h;
+    if (window.ansimTrack && !ctx.noScroll) window.ansimTrack('withdrawal_check', { method: ctx.mode });
     var reRun = $('reRun');
     if (reRun) reRun.onclick = function () {
       var top = r.toExplain.slice(0, 10);
@@ -565,6 +566,7 @@
   function badge(over) { return over ? '<span class="badge yes">해당</span>' : '<span class="badge no">아님</span>'; }
 })();
 </script>
-<script src="/assets/chat.js?v=6" defer></script>
+<script src="/assets/analytics.js?v=1" defer></script>
+<script src="/assets/chat.js?v=7" defer></script>
 </body>
 </html>

@@ -13,5 +13,6 @@ window.OFFICE = {
   youtube: 'https://www.youtube.com/channel/UCbk_X-7CcC_xv5vH6Hm069A',   // 안심상속닷컴 채널
   blog: 'https://blog.naver.com/easyzip', // 네이버 블로그 주소
   consultUrl: '../index.html#consult',   // 계산기에서 상담신청으로 가는 주소
+  gaId: 'G-89FKZ90409',                             // 방문 분석(구글 애널리틱스) 측정 ID, 예: G-ABC123XYZ (비우면 꺼짐)
   consultEndpoint: 'https://script.google.com/macros/s/AKfycbz5N600zcD-PfG-KJcO-ZCGHDJcskIakMp1m201eMrVbPSvr6CwZzhAtYBlkDE80M5Kgg/exec' // 상담 신청 접수 주소 (구글 Apps Script 웹 앱 URL, tools/상담신청-연결방법.md 참고)
 };
