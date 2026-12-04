@@ -293,6 +293,11 @@
   .yt-card { display: block; text-align: left; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
   .yt-thumb { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #1d2523; }
   .yt-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  /* 긴(가로) 영상: 세로 칸 안에서 잘리지 않게 가운데에 전체를 보여 주고, 뒤는 같은 그림을 흐리게 */
+  .yt-card.long .yt-thumb img.yt-bg { position: absolute; inset: 0; filter: blur(18px) brightness(.55); transform: scale(1.2); }
+  .yt-card.long .yt-thumb img.yt-main { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transform: translateY(-50%); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .yt-card.long:hover .yt-thumb img.yt-main { transform: translateY(-50%) scale(1.03); }
+  .yt-badge.long { background: rgba(0,0,0,.7); }
   .yt-card:hover .yt-thumb img { transform: scale(1.04); }
   .yt-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), transparent 45%); }
   .yt-play { position: absolute; right: 10px; bottom: 9px; z-index: 1; width: 40px; height: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); transition: transform .2s; }
@@ -302,6 +307,7 @@
   .yt-modal { border: 0; padding: 0; background: transparent; max-width: none; overflow: visible; }
   .yt-modal::backdrop { background: rgba(0,0,0,.82); }
   .yt-modal .frame { position: relative; height: min(86vh, 760px); aspect-ratio: 9 / 16; max-width: 94vw; margin-top: 44px; }
+  .yt-modal .frame.wide { height: auto; width: min(94vw, 1000px); aspect-ratio: 16 / 9; }
   .yt-modal iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; background: #000; }
   .yt-close { position: absolute; top: -44px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 22px; cursor: pointer; }
 
@@ -784,9 +790,10 @@
     .then(function (d) {
       if (!d || !d.videos || !d.videos.length) return;
       grid.innerHTML = d.videos.slice(0, 4).map(function (v) {
-        return '<button type="button" class="yt-card" data-id="' + esc(v.id) + '" data-url="' + esc(v.url) + '">' +
-          '<div class="yt-thumb"><img src="' + esc(v.thumb) + '" data-fallback="' + esc(v.thumbFallback || '') + '" alt="" loading="lazy" decoding="async">' + PLAY +
-          (v.short ? '<span class="yt-badge">Shorts</span>' : '') + '</div>' +
+        var img = '<img src="' + esc(v.thumb) + '" data-fallback="' + esc(v.thumbFallback || '') + '" alt="" loading="lazy" decoding="async"';
+        return '<button type="button" class="yt-card' + (v.short ? '' : ' long') + '" data-id="' + esc(v.id) + '" data-url="' + esc(v.url) + '" data-long="' + (v.short ? '0' : '1') + '">' +
+          '<div class="yt-thumb">' + (v.short ? img + '>' : img + ' class="yt-bg">' + img + ' class="yt-main">') + PLAY +
+          (v.short ? '<span class="yt-badge">Shorts</span>' : '<span class="yt-badge long">영상</span>') + '</div>' +
           '<div class="yt-title">' + esc(v.title) + '</div></button>';
       }).join('');
       // 고화질 썸네일이 없는 영상은 기본 썸네일로 대체
@@ -805,6 +812,7 @@
     var c = e.target.closest('.yt-card');
     if (!c) return;
     if (typeof modal.showModal !== 'function') { window.open(c.dataset.url, '_blank'); return; }
+    frame.parentNode.classList.toggle('wide', c.dataset.long === '1');
     frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(c.dataset.id) + '?autoplay=1&rel=0&playsinline=1';
     modal.showModal();
   });
