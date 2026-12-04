@@ -299,7 +299,7 @@ function renderHub() {
   <p>${esc(desc)}</p>
 </div></section>
 <main><div class="wrap">
-  <section class="card related"><h2>주제별 안내</h2><ul>${PAGES.map(p => `<li><a href="${p.slug}/">${esc(p.nav)} →</a></li>`).join('')}<li><a href="../intl/">국제상속·해외교민 상속 →</a></li><li><a href="../inheritance-check/">사망 전 통장 인출 무료 진단 →</a></li></ul>
+  <section class="card related"><h2>주제별 안내</h2><ul>${PAGES.map(p => `<li><a href="${p.slug}/">${esc(p.nav)} →</a></li>`).join('')}<li><a href="required-documents/">상속세 준비 서류 안내 →</a></li><li><a href="../intl/">국제상속·해외교민 상속 →</a></li><li><a href="../inheritance-check/">사망 전 통장 인출 무료 진단 →</a></li></ul>
     <p class="updated">작성 ${AUTHOR.name} ${AUTHOR.title} · ${AUTHOR.org} · 최종 확인일 <time datetime="${CHECKED}">${dotDate(CHECKED)}</time></p></section>
   <div class="cta"><h2>우리 가족 상황이 궁금하시면</h2><p>상속 전문 세무사가 직접 상담합니다.</p>
     <div class="row"><a class="a1" href="../#consult">상담 신청</a><a class="a2" data-chat href="../#consult">채팅 상담</a></div></div>
